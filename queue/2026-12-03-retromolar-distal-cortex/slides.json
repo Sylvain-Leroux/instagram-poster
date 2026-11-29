@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Retromolar block harvest: the distal cortex averaged just 2.2 mm.",
+   "source": "Khoury & Hanser, 2015"
+  },
+  {
+   "statement": true,
+   "title": "Distal osteotomy: 1.5 to 3.5 mm (mean 2.2 mm). Mesial osteotomy: 2.5 to 5.5 mm (mean 3.3 mm).",
+   "source": "Khoury & Hanser, 2015"
+  }
+ ]
+}

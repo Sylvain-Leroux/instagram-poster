@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Osteotomy below the nerve level? About 1 in 14 donor sites exposed the nerve.",
+   "source": "Khoury & Hanser, 2015"
+  },
+  {
+   "statement": true,
+   "title": "168 of 2,285 such sites (7.35%). Sensory changes were transient, lasting up to 6 months.",
+   "source": "Khoury & Hanser, 2015"
+  }
+ ]
+}

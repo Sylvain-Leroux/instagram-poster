@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Every major donor-site infection after retromolar block harvest occurred in a smoker.",
+   "source": "Khoury & Hanser, 2015"
+  },
+  {
+   "statement": true,
+   "title": "15 major infections (0.39%), all in smokers, although smokers were only 27.4% of patients.",
+   "source": "Khoury & Hanser, 2015"
+  }
+ ]
+}

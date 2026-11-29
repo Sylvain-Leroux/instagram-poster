@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Under the molars, 4 in 5 jaws hide a lingual undercut of 2 mm or more.",
+   "source": "Parnia et al., 2010"
+  },
+  {
+   "statement": true,
+   "title": "In 100 CT scans, 80% showed a concavity of at least 2 mm, and 28% were deeper than 3 mm.",
+   "source": "Parnia et al., 2010"
+  }
+ ]
+}
