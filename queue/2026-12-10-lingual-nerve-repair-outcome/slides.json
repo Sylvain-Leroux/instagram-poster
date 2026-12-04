@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "After lingual nerve repair, none of 53 patients regained fully normal sensation.",
+   "source": "Robinson et al., 2000"
+  },
+  {
+   "statement": true,
+   "title": "Response to light touch rose from 0% to 51%, to pin-prick from 34% to 77%. Most still rated the repair worthwhile.",
+   "source": "Robinson et al., 2000"
+  }
+ ]
+}

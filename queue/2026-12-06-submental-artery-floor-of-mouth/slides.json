@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Floor-of-mouth bleed? In 53% of cases, the facial artery fed the area.",
+   "source": "Bavitz et al., 1994"
+  },
+  {
+   "statement": true,
+   "title": "A large branch of the submental artery pierced the mylohyoid muscle and supplied the floor of the mouth in 53% of cadavers.",
+   "source": "Bavitz et al., 1994"
+  }
+ ]
+}

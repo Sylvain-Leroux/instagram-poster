@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Just 2 mm more to the bone crest, and the papilla filled the space only 27% of the time.",
+   "source": "Tarnow et al., 1992"
+  },
+  {
+   "statement": true,
+   "title": "Contact point to bone 5 mm or less: papilla almost always present. 6 mm: 56%. 7 mm or more: 27% or less.",
+   "source": "Tarnow et al., 1992"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Penicillin allergy on the chart? Implant failure odds were 3.1 times higher.",
+   "source": "French et al., 2016"
+  },
+  {
+   "statement": true,
+   "title": "2.1% vs 0.8% of implants failed. For immediate implants, the failure rate was 10 times higher.",
+   "source": "French et al., 2016"
+  }
+ ]
+}

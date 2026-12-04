@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Between the mental foramina, a nerve canal showed up in 97% of jaws.",
+   "source": "Yang et al., 2017"
+  },
+  {
+   "statement": true,
+   "title": "Incisive canal in 97%, anterior loop in 94% of 824 hemimandibles. Suggested chin harvest: 10 mm below the apices, 4 mm deep.",
+   "source": "Yang et al., 2017"
+  }
+ ]
+}

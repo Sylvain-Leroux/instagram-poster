@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Oral surgery without stopping the anticoagulant: bleeding complications in 1.96%.",
+   "source": "Ferrieri et al., 2007"
+  },
+  {
+   "statement": true,
+   "title": "5 of 255 patients on warfarin, INR up to 5.5 on the day of surgery, with a standardized protocol.",
+   "source": "Ferrieri et al., 2007"
+  }
+ ]
+}

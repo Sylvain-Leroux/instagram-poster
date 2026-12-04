@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Central incisor implant? Only about 7.4 mm of bone lies in front of the nasopalatine canal.",
+   "source": "Mraiwa et al., 2004"
+  },
+  {
+   "statement": true,
+   "title": "Mean canal length 8.1 mm, incisive foramen 4.6 mm wide, bone width anterior to the canal 7.4 mm.",
+   "source": "Mraiwa et al., 2004"
+  }
+ ]
+}
