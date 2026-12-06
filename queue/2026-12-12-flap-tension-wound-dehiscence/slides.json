@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Close the flap under tension, and at least 40% of wounds reopened.",
+   "source": "Burkhardt & Lang, 2010"
+  },
+  {
+   "statement": true,
+   "title": "Closing force up to 0.1 N: 10% dehiscence. Above 0.1 N: 40% or more.",
+   "source": "Burkhardt & Lang, 2010"
+  }
+ ]
+}

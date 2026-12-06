@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Implants 3 mm apart or closer lost over twice as much bone between them.",
+   "source": "Tarnow et al., 2000"
+  },
+  {
+   "statement": true,
+   "title": "Crestal bone loss between implants: 1.04 mm at 3 mm or less apart, 0.45 mm at more than 3 mm.",
+   "source": "Tarnow et al., 2000"
+  }
+ ]
+}
