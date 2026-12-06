@@ -322,6 +322,32 @@ def main():
         img = render(s, i, len(slides), spec.get("handle", ""), i == 1)
         img.save(out / f"{i:02d}.jpg", "JPEG", quality=92)
     print(f"{len(slides)} Folien in {out}")
+    if spec.get("story", True):
+        make_story(spec, out / "story")
+
+
+STORY_W, STORY_H = 1080, 1920
+
+
+def make_story(spec, out):
+    """Story-Version (9:16): gleiche Folien ohne Swipe-Hinweis, mittig auf Gelb.
+
+    Die 4:5-Folie liegt in der Mitte, so bleiben Text und Handle ausserhalb
+    der Bereiche, die Instagram oben und unten mit Bedienelementen verdeckt.
+    """
+    global SWIPE
+    saved, SWIPE = SWIPE, ""
+    out.mkdir(parents=True, exist_ok=True)
+    for old in out.glob("*.jpg"):
+        old.unlink()
+    slides = spec["slides"]
+    for i, s in enumerate(slides, 1):
+        slide = render(s, i, len(slides), spec.get("handle", ""), i == 1)
+        canvas = Image.new("RGB", (STORY_W, STORY_H), BG)
+        canvas.paste(slide, (0, (STORY_H - H) // 2))
+        canvas.save(out / f"{i:02d}.jpg", "JPEG", quality=92)
+    SWIPE = saved
+    print(f"{len(slides)} Story-Bilder in {out}")
 
 
 if __name__ == "__main__":

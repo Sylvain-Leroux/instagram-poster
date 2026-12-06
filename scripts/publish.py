@@ -4,6 +4,8 @@
 Jeder Post ist ein Ordner in queue/ mit:
   post.json   {"publish_at": "2026-11-24T18:30:00+01:00", "caption": "..."}
   01.jpg, 02.jpg, ...   (1 bis 10 Bilder, JPEG, max. 8 MB, am besten 1080x1350)
+  story/01.jpg, ...     (optional, 1080x1920) werden nach dem Post als Story
+                        veroeffentlicht. Scheitert die Story, bleibt der Post gueltig.
 
 Erfolgreich gepostete Ordner wandern nach posted/, fehlgeschlagene nach failed/.
 Nur Python-Standardbibliothek, keine Installation noetig.
@@ -119,6 +121,26 @@ def publish(folder, caption, images, token, user_id, repo, branch):
                {"creation_id": container}, token)["id"]
 
 
+def story_images(folder):
+    d = folder / "story"
+    if not d.is_dir():
+        return []
+    return sorted(f"story/{p.name}" for p in d.iterdir()
+                  if p.suffix.lower() in (".jpg", ".jpeg"))
+
+
+def publish_story(folder, images, token, user_id, repo, branch):
+    ids = []
+    for name in images:
+        url = image_url(repo, branch, folder.name, name)
+        container = api("POST", f"{user_id}/media",
+                        {"image_url": url, "media_type": "STORIES"}, token)["id"]
+        wait_finished(container, token)
+        ids.append(api("POST", f"{user_id}/media_publish",
+                       {"creation_id": container}, token)["id"])
+    return ids
+
+
 def move(folder, target_root, info):
     target_root.mkdir(exist_ok=True)
     (folder / "result.json").write_text(json.dumps(info, indent=2, ensure_ascii=False),
@@ -156,12 +178,24 @@ def main():
             print(f"[TEST] {folder.name}: {len(images)} Bilder, waere jetzt faellig")
             for n in images:
                 print("   ", image_url(repo, branch, folder.name, n))
+            for n in story_images(folder):
+                print("    Story:", image_url(repo, branch, folder.name, n))
             continue
         try:
             media_id = publish(folder, caption, images, token, user_id, repo, branch)
             print(f"[GEPOSTET] {folder.name} -> Media-ID {media_id}")
-            move(folder, POSTED, {"media_id": media_id,
-                                  "posted_at": datetime.now(timezone.utc).isoformat()})
+            info = {"media_id": media_id,
+                    "posted_at": datetime.now(timezone.utc).isoformat()}
+            stories = story_images(folder)
+            if stories:
+                try:
+                    info["story_ids"] = publish_story(folder, stories, token,
+                                                      user_id, repo, branch)
+                    print(f"[STORY] {folder.name} -> {info['story_ids']}")
+                except Exception as e:  # noqa: BLE001
+                    info["story_error"] = str(e)
+                    print(f"[STORY-FEHLER] {folder.name}: {e}")
+            move(folder, POSTED, info)
             done += 1
         except Exception as e:  # noqa: BLE001
             print(f"[FEHLER] {folder.name}: {e}")
