@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Harvesting skull bone for a graft: how often does it harm the nervous system?",
+   "source": "Kline & Wolfe, 1995"
+  },
+  {
+   "statement": true,
+   "title": "Survey of 12,672 calvarial harvests: 3 temporary neurologic complications, about 0.02 %.",
+   "source": "Kline & Wolfe, 1995"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "In the ramus, the inferior alveolar nerve sits just 4.7 mm from the outer cortex.",
+   "source": "Kane et al., 2000"
+  },
+  {
+   "statement": true,
+   "title": "CT study: mean distance 4.7 mm to the lateral cortex, only 1.8 mm to the medial cortex.",
+   "source": "Kane et al., 2000"
+  }
+ ]
+}

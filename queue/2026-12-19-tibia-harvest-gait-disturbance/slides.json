@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Bone from the shin for a sinus graft: how many patients limp afterwards?",
+   "source": "Kirmeier et al., 2007"
+  },
+  {
+   "statement": true,
+   "title": "Tibial harvest under local anesthesia: 5 % had complaints or gait problems beyond 2 weeks.",
+   "source": "Kirmeier et al., 2007"
+  }
+ ]
+}

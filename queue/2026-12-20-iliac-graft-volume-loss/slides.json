@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Iliac crest grafts lose about 15 % of their volume in just 4 months.",
+   "source": "Dreiseidler et al., 2016"
+  },
+  {
+   "statement": true,
+   "title": "CBCT, 30 onlay grafts: 2.82 ml shrank to 2.39 ml before implant placement.",
+   "source": "Dreiseidler et al., 2016"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Thin mucosa over an implant can cost you almost 1 mm of bone.",
+   "source": "Suárez-López del Amo et al., 2016"
+  },
+  {
+   "statement": true,
+   "title": "Meta-analysis: thick soft tissue showed 0.8 mm less marginal bone loss than thin tissue.",
+   "source": "Suárez-López del Amo et al., 2016"
+  }
+ ]
+}

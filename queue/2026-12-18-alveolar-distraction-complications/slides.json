@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Vertical alveolar distraction: almost every second patient had a complication.",
+   "source": "Ugurlu et al., 2013"
+  },
+  {
+   "statement": true,
+   "title": "44 distractions: complications in 43.2 %, most during activation. Success rate still 95.5 %.",
+   "source": "Ugurlu et al., 2013"
+  }
+ ]
+}

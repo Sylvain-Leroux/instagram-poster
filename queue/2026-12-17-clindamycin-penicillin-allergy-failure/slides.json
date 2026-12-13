@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Penicillin allergy plus clindamycin: almost 4× the implant failure risk.",
+   "source": "Salomó-Coll et al., 2018"
+  },
+  {
+   "statement": true,
+   "title": "At least one failed implant: 24.7 % of allergic patients vs 8.0 % of non-allergic patients.",
+   "source": "Salomó-Coll et al., 2018"
+  }
+ ]
+}
