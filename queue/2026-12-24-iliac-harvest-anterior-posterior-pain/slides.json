@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Bone graft from the hip: front or back, which hurts more?",
+   "source": "Nkenke et al., 2004"
+  },
+  {
+   "statement": true,
+   "title": "Pain on day 2 (VAS): 7.0 after anterior harvest, 5.5 after posterior. By day 30 both were at 1.4.",
+   "source": "Nkenke et al., 2004"
+  }
+ ]
+}

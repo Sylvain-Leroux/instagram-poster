@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Sinus lift: how often does the membrane tear?",
+   "source": "Barone et al., 2006"
+  },
+  {
+   "statement": true,
+   "title": "124 sinus lifts: membrane perforation in 25 %, sinus infection in 5.6 %. 5 of 7 infected patients smoked.",
+   "source": "Barone et al., 2006"
+  }
+ ]
+}

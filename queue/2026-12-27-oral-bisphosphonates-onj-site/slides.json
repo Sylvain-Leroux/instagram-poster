@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Osteoporosis tablets and jaw necrosis: where does it tend to appear?",
+   "source": "Pazianas et al., 2007"
+  },
+  {
+   "statement": true,
+   "title": "15 ONJ patients with prior invasive dental treatment: in 12 (80 %), surgery or trauma was at the same site.",
+   "source": "Pazianas et al., 2007"
+  }
+ ]
+}

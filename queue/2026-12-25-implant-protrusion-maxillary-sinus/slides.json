@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "An implant sticks more than 4 mm into the sinus. What happens next?",
+   "source": "Jung et al., 2007"
+  },
+  {
+   "statement": true,
+   "title": "CT after 6 to 10 months: thickened mucosa around 14 of 23 implants. No patient had signs of sinusitis.",
+   "source": "Jung et al., 2007"
+  }
+ ]
+}

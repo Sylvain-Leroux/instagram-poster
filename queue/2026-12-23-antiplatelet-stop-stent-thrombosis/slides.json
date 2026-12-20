@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Stopping antiplatelets early in a stent patient can be deadly.",
+   "source": "Iakovou et al., 2005"
+  },
+  {
+   "statement": true,
+   "title": "Early discontinuation was the strongest predictor of stent thrombosis (HR 90). 13 of 29 affected patients died.",
+   "source": "Iakovou et al., 2005"
+  }
+ ]
+}

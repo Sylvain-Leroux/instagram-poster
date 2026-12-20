@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Diabetes and implants: how much higher is the risk of failure?",
+   "source": "Moy et al., 2005"
+  },
+  {
+   "statement": true,
+   "title": "At least one failed implant in 15 of 48 patients with diabetes (31 %). Relative risk: 2.75.",
+   "source": "Moy et al., 2005"
+  }
+ ]
+}

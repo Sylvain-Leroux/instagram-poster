@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Implants after radiotherapy: one jaw fails 4 times as often as the other.",
+   "source": "Colella et al., 2007"
+  },
+  {
+   "statement": true,
+   "title": "Failure rate in previously irradiated bone: 17.5 % in the maxilla, 4.4 % in the mandible.",
+   "source": "Colella et al., 2007"
+  }
+ ]
+}
