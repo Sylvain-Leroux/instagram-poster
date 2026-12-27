@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Crohn's disease and implants: an overlooked early failure risk?",
+   "source": "Alsaadi et al., 2007"
+  },
+  {
+   "statement": true,
+   "title": "6,946 implants: Crohn's disease, osteoporosis and smoking were linked to early failure.",
+   "source": "Alsaadi et al., 2007"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Two common medications linked to more implant failures.",
+   "source": "Jung et al., 2018"
+  },
+  {
+   "statement": true,
+   "title": "Proton pump inhibitors and SSRIs: linked to a significantly higher implant failure rate.",
+   "source": "Jung et al., 2018"
+  }
+ ]
+}

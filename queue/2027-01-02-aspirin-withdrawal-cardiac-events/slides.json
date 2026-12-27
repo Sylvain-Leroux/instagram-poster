@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Stopping aspirin before surgery carries its own risk.",
+   "source": "Burger et al., 2005"
+  },
+  {
+   "statement": true,
+   "title": "Aspirin withdrawal preceded up to 10.2 % of acute cardiovascular events.",
+   "source": "Burger et al., 2005"
+  }
+ ]
+}

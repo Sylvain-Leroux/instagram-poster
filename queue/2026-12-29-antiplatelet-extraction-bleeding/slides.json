@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Extractions on dual antiplatelet therapy: how often did they bleed?",
+   "source": "Bajkin et al., 2015"
+  },
+  {
+   "statement": true,
+   "title": "1 mild bleeding in 160 patients on single or dual antiplatelet drugs, controlled locally.",
+   "source": "Bajkin et al., 2015"
+  }
+ ]
+}

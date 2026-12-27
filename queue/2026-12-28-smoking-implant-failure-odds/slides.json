@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Smokers: nearly 3 times the odds of implant failure.",
+   "source": "Alfadda, 2018"
+  },
+  {
+   "statement": true,
+   "title": "Meta-analysis of 10 studies: odds ratio 2.92 for implant failure in smokers.",
+   "source": "Alfadda, 2018"
+  }
+ ]
+}

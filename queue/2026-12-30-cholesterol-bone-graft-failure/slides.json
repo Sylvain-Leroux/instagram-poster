@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "High cholesterol: an overlooked risk for bone graft failure?",
+   "source": "Tirone et al., 2016"
+  },
+  {
+   "statement": true,
+   "title": "High total cholesterol: 7.48 times the odds of graft failure. Implant failure: no significant effect.",
+   "source": "Tirone et al., 2016"
+  }
+ ]
+}

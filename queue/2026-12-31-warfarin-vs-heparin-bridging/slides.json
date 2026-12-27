@@ -1,0 +1,16 @@
+{
+ "handle": "@oralsurgery.knowledge",
+ "swipe_hint": "Swipe →",
+ "slides": [
+  {
+   "statement": true,
+   "title": "Extractions on warfarin or heparin bridging: which bled more?",
+   "source": "Bajkin et al., 2009"
+  },
+  {
+   "statement": true,
+   "title": "Bleeding 7.34 % with continued oral anticoagulation vs 4.76 % with bridging. Not significant.",
+   "source": "Bajkin et al., 2009"
+  }
+ ]
+}
