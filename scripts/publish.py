@@ -7,6 +7,11 @@ Jeder Post ist ein Ordner in queue/ mit:
   story/01.jpg, ...     (optional, 1080x1920) werden nach dem Post als Story
                         veroeffentlicht. Scheitert die Story, bleibt der Post gueltig.
 
+Reel statt Bilder: liegt reel.mp4 im Ordner (9:16, H.264/AAC, 3 bis 90 s), wird es
+als Reel gepostet und danach als Video-Story. Optional in post.json:
+  "thumb_offset": 2600   Titelbild, Zeitpunkt in Millisekunden
+  "story": false         keine Video-Story
+
 Erfolgreich gepostete Ordner wandern nach posted/, fehlgeschlagene nach failed/.
 Nur Python-Standardbibliothek, keine Installation noetig.
 """
@@ -32,6 +37,8 @@ ROOT = Path(__file__).resolve().parent.parent
 QUEUE, POSTED, FAILED = ROOT / "queue", ROOT / "posted", ROOT / "failed"
 MAX_PER_RUN = 3
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
+REEL = "reel.mp4"
+MAX_REEL_BYTES = 95 * 1024 * 1024  # GitHub erlaubt hoechstens 100 MB pro Datei
 
 
 class IGError(Exception):
@@ -71,6 +78,13 @@ def image_url(repo, branch, folder, name):
     return f"https://raw.githubusercontent.com/{repo}/{branch}/{path}"
 
 
+def parse_time(meta):
+    publish_at = datetime.fromisoformat(meta["publish_at"])
+    if publish_at.tzinfo is None:
+        raise IGError("publish_at braucht eine Zeitzone, z. B. +01:00")
+    return publish_at
+
+
 def validate(folder):
     meta_file = folder / "post.json"
     if not meta_file.exists():
@@ -81,6 +95,10 @@ def validate(folder):
         raise IGError(f"Caption zu lang ({len(caption)} > 2200 Zeichen)")
     if caption.count("#") > 30:
         raise IGError("Mehr als 30 Hashtags")
+    if (folder / REEL).exists():
+        if (folder / REEL).stat().st_size > MAX_REEL_BYTES:
+            raise IGError("reel.mp4 zu gross (> 95 MB)")
+        return meta, caption, [REEL], parse_time(meta)
     images = meta.get("images") or sorted(
         p.name for p in folder.iterdir() if p.suffix.lower() in (".jpg", ".jpeg")
     )
@@ -92,10 +110,7 @@ def validate(folder):
             raise IGError(f"Bild fehlt: {name}")
         if p.stat().st_size > MAX_IMAGE_BYTES:
             raise IGError(f"Bild zu gross (> 8 MB): {name}")
-    publish_at = datetime.fromisoformat(meta["publish_at"])
-    if publish_at.tzinfo is None:
-        raise IGError("publish_at braucht eine Zeitzone, z. B. +01:00")
-    return meta, caption, images, publish_at
+    return meta, caption, images, parse_time(meta)
 
 
 def publish(folder, caption, images, token, user_id, repo, branch):
@@ -119,6 +134,58 @@ def publish(folder, caption, images, token, user_id, repo, branch):
     wait_finished(container, token)
     return api("POST", f"{user_id}/media_publish",
                {"creation_id": container}, token)["id"]
+
+
+def upload_video(container_id, file, token):
+    """Laedt eine lokale Videodatei in einen Container (Resumable Upload)."""
+    data = file.read_bytes()
+    req = urllib.request.Request(
+        f"https://rupload.facebook.com/ig-api-upload/{API_VERSION}/{container_id}",
+        data=data, method="POST",
+        headers={"Authorization": f"OAuth {token}", "offset": "0",
+                 "file_size": str(len(data)),
+                 "Content-Type": "application/octet-stream"})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            answer = json.load(r)
+    except urllib.error.HTTPError as e:
+        body = e.read().decode(errors="replace")
+        raise IGError(f"Video-Upload -> HTTP {e.code}: {body}") from None
+    if not answer.get("success"):
+        raise IGError(f"Video-Upload fehlgeschlagen: {answer}")
+
+
+def video_container(folder, params, token, user_id, repo, branch):
+    """Fertigen Video-Container erzeugen. Erst direkter Upload, sonst per URL.
+
+    Hier wird noch nichts veroeffentlicht, ein zweiter Versuch postet also nicht doppelt.
+    """
+    try:
+        cid = api("POST", f"{user_id}/media",
+                  dict(params, upload_type="resumable"), token)["id"]
+        upload_video(cid, folder / REEL, token)
+        wait_finished(cid, token, tries=120)
+        return cid
+    except (IGError, OSError) as e:
+        print(f"[HINWEIS] Direkter Upload ging nicht, versuche URL: {e}")
+    cid = api("POST", f"{user_id}/media",
+              dict(params, video_url=image_url(repo, branch, folder.name, REEL)),
+              token)["id"]
+    wait_finished(cid, token, tries=120)
+    return cid
+
+
+def publish_reel(folder, meta, caption, token, user_id, repo, branch):
+    params = {"media_type": "REELS", "caption": caption, "share_to_feed": "true"}
+    if "thumb_offset" in meta:
+        params["thumb_offset"] = str(int(meta["thumb_offset"]))
+    cid = video_container(folder, params, token, user_id, repo, branch)
+    return api("POST", f"{user_id}/media_publish", {"creation_id": cid}, token)["id"]
+
+
+def publish_video_story(folder, token, user_id, repo, branch):
+    cid = video_container(folder, {"media_type": "STORIES"}, token, user_id, repo, branch)
+    return [api("POST", f"{user_id}/media_publish", {"creation_id": cid}, token)["id"]]
 
 
 def story_images(folder):
@@ -175,22 +242,30 @@ def main():
             print(f"[WARTET] {folder.name} bis {publish_at.isoformat()}")
             continue
         if dry_run:
-            print(f"[TEST] {folder.name}: {len(images)} Bilder, waere jetzt faellig")
+            print(f"[TEST] {folder.name}: {'Reel' if images == [REEL] else f'{len(images)} Bilder'}, waere jetzt faellig")
             for n in images:
                 print("   ", image_url(repo, branch, folder.name, n))
             for n in story_images(folder):
                 print("    Story:", image_url(repo, branch, folder.name, n))
             continue
         try:
-            media_id = publish(folder, caption, images, token, user_id, repo, branch)
+            is_reel = images == [REEL]
+            if is_reel:
+                media_id = publish_reel(folder, meta, caption, token, user_id, repo, branch)
+            else:
+                media_id = publish(folder, caption, images, token, user_id, repo, branch)
             print(f"[GEPOSTET] {folder.name} -> Media-ID {media_id}")
             info = {"media_id": media_id,
                     "posted_at": datetime.now(timezone.utc).isoformat()}
-            stories = story_images(folder)
-            if stories:
+            stories = [] if is_reel else story_images(folder)
+            if stories or (is_reel and meta.get("story", True)):
                 try:
-                    info["story_ids"] = publish_story(folder, stories, token,
-                                                      user_id, repo, branch)
+                    if is_reel:
+                        info["story_ids"] = publish_video_story(folder, token, user_id,
+                                                                repo, branch)
+                    else:
+                        info["story_ids"] = publish_story(folder, stories, token,
+                                                          user_id, repo, branch)
                     print(f"[STORY] {folder.name} -> {info['story_ids']}")
                 except Exception as e:  # noqa: BLE001
                     info["story_error"] = str(e)

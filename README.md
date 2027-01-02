@@ -9,6 +9,7 @@ Postet Karussells automatisch auf Instagram. Läuft kostenlos auf GitHub Actions
    ```json
    {"publish_at": "2026-11-24T18:30:00+01:00", "caption": "Text mit #hashtags"}
    ```
+   Für ein Reel statt der Folien eine `reel.mp4` (9:16, H.264/AAC) hineinlegen, dazu optional `"thumb_offset": 2600` für das Titelbild (Millisekunden). Das Reel geht danach auch als Story raus, außer bei `"story": false`.
 3. Jede Stunde schaut GitHub nach, ob ein Post fällig ist, und veröffentlicht ihn.
 4. Danach wandert der Ordner nach `posted/`. Bei einem Fehler landet er in `failed/` mit einer `result.json`, und GitHub schickt dir eine Mail.
 
